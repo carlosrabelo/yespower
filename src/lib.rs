@@ -6,7 +6,11 @@
 //! # How to read this crate
 //!
 //! 1. Start here: public types ([`Version`], [`Params`], [`Error`]).
-//! 2. Algorithm and crypto helpers land in later commits.
+//! 2. [`sha256`](crate::sha256) holds small crypto helpers used by the port.
+//! 3. The yespower entry point lands in a later commit.
+
+// Private modules: not part of the public crate surface.
+mod sha256;
 
 /// yespower algorithm version.
 ///
