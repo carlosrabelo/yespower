@@ -5,12 +5,25 @@
 //!
 //! # How to read this crate
 //!
-//! 1. Start here: public types ([`Version`], [`Params`], [`Error`]).
-//! 2. [`sha256`](crate::sha256) holds small crypto helpers used by the port.
-//! 3. The yespower entry point lands in a later commit.
+//! 1. Start here: public types ([`Version`], [`Params`], [`Error`]) and the
+//!    re-exported entry point [`yespower`].
+//! 2. Then open [`yespower`](crate::yespower) for the algorithm itself
+//!    (SMix / pwxform / finalization) — currently a validation stub.
+//! 3. [`sha256`](crate::sha256) holds small crypto helpers used by the port.
+//!
+//! # Testing layout
+//!
+//! - **Unit tests** live next to private code under `src/*/tests.rs`
+//!   (`cargo test --lib`). They can call non-`pub` helpers.
+//! - **Integration tests** live under `tests/` and exercise only this public API.
 
 // Private modules: not part of the public crate surface.
 mod sha256;
+mod yespower;
+
+// Re-export the main function so callers write `yespower::yespower(...)`
+// instead of reaching into the submodule.
+pub use yespower::yespower;
 
 /// yespower algorithm version.
 ///
