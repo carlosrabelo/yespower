@@ -8,7 +8,7 @@
 //! 1. Start here: public types ([`Version`], [`Params`], [`Error`]) and the
 //!    re-exported entry point [`yespower`].
 //! 2. Then open [`yespower`](crate::yespower) for the algorithm itself
-//!    (SMix / pwxform / finalization) — currently a validation stub.
+//!    (SMix / pwxform / finalization).
 //! 3. [`sha256`](crate::sha256) holds small crypto helpers used by the port.
 //!
 //! # Testing layout
